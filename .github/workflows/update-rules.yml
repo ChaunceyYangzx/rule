@@ -1,0 +1,71 @@
+name: Update Rules
+
+on:
+  schedule:
+    # 每小时自动同步一次最新规则（GitHub Actions 使用 UTC，实际可能延迟数分钟）
+    - cron: "0 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-rules:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Fetch latest rules
+        run: |
+          set -euo pipefail
+          tmp=$(mktemp -d)
+
+          # AI.list 来源：liandu2024/clash
+          curl -fsSL --retry 3 --max-time 60 \
+            "https://raw.githubusercontent.com/liandu2024/clash/main/list/AI.list" \
+            -o "$tmp/AI.list"
+
+          # Direct.list 来源：liandu2024/clash
+          curl -fsSL --retry 3 --max-time 60 \
+            "https://raw.githubusercontent.com/liandu2024/clash/main/list/Direct.list" \
+            -o "$tmp/Direct.list"
+
+          # ProxyLite.list 来源：qichiyuhub/rule (rules/proxy.list)
+          curl -fsSL --retry 3 --max-time 60 \
+            "https://raw.githubusercontent.com/qichiyuhub/rule/main/rules/proxy.list" \
+            -o "$tmp/ProxyLite.list"
+
+          # 校验内容，避免把错误页面或空文件写入规则
+          for f in AI.list Direct.list ProxyLite.list; do
+            if [ ! -s "$tmp/$f" ] || ! grep -q "DOMAIN" "$tmp/$f" || grep -qi "<html" "$tmp/$f"; then
+              echo "Invalid content in $f, abort."
+              exit 1
+            fi
+            # 去除 CR 与行尾空白
+            sed -i -e 's/\r$//' -e 's/[[:space:]]*$//' "$tmp/$f"
+          done
+
+          cp "$tmp/AI.list" AI.list
+          cp "$tmp/Direct.list" Direct.list
+
+          # ProxyLite.list 末尾保留原有的两条自定义 IP 段
+          {
+            cat "$tmp/ProxyLite.list"
+            printf '\n# 保留的 IP 段匹配\n'
+            printf 'IP-CIDR,142.171.133.131/32,no-resolve\n'
+            printf 'IP-CIDR,103.115.43.2/32,no-resolve\n'
+          } > ProxyLite.list
+
+      - name: Commit and push if changed
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- AI.list Direct.list ProxyLite.list; then
+            echo "No changes."
+            exit 0
+          fi
+          git add AI.list Direct.list ProxyLite.list
+          git commit -m "chore: auto-update rules ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+          git push
