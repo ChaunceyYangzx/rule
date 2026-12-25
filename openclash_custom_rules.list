@@ -1,0 +1,126 @@
+rules:
+- RULE-SET,blockad,REJECT
+- RULE-SET,missav,🚀 默认代理
+- DOMAIN-SUFFIX,skrbtso.cc,🚀 默认代理
+# 以下由 AI.list 差集合并（未命中 ai 规则集，改走 ChatGPT 组）
+- DOMAIN-SUFFIX,client-api.arkoselabs.com,🤖 ChatGPT
+- DOMAIN-SUFFIX,events.statsigapi.net,🤖 ChatGPT
+- DOMAIN-SUFFIX,featuregates.org,🤖 ChatGPT
+- DOMAIN-SUFFIX,circumlunar.space,🤖 ChatGPT
+- DOMAIN-SUFFIX,vulpes.one,🤖 ChatGPT
+- DOMAIN-SUFFIX,mozz.us,🤖 ChatGPT
+- DOMAIN-SUFFIX,conman.org,🤖 ChatGPT
+- DOMAIN-SUFFIX,bortzmeyer.org,🤖 ChatGPT
+- DOMAIN-SUFFIX,difyai.com,🤖 ChatGPT
+- DOMAIN-SUFFIX,genspark.ai,🤖 ChatGPT
+# 以下由 Direct.list 差集合并（未命中 cn 规则集，强制直连）
+- DOMAIN-SUFFIX,whtjdasha.com,DIRECT
+- DOMAIN-SUFFIX,chybinc.com,DIRECT
+- DOMAIN-SUFFIX,gfw.gg,DIRECT
+- DOMAIN-SUFFIX,moedog.cloud,DIRECT
+- DOMAIN-SUFFIX,wanhouse.cc,DIRECT
+- DOMAIN-SUFFIX,wan.family,DIRECT
+- DOMAIN-SUFFIX,angeworld.top,DIRECT
+- DOMAIN-SUFFIX,angeworld.cc,DIRECT
+- DOMAIN-SUFFIX,jlip.cc,DIRECT
+- DOMAIN-SUFFIX,tutu.pm,DIRECT
+- DOMAIN-SUFFIX,time.windows.com,DIRECT
+- DOMAIN-SUFFIX,aerianas.top,DIRECT
+- DOMAIN-SUFFIX,sssyun.xyz,DIRECT
+- DOMAIN-SUFFIX,saojc.xyz,DIRECT
+- DOMAIN-SUFFIX,dler.cloud,DIRECT
+- DOMAIN-SUFFIX,0tk8a3a1q4t94dler.com,DIRECT
+- DOMAIN-SUFFIX,hkmlqxg.xyz,DIRECT
+- DOMAIN-SUFFIX,qingtiantv888.xyz,DIRECT
+- DOMAIN-SUFFIX,ynhtbank.com,DIRECT
+- DOMAIN-SUFFIX,yylx.win,DIRECT
+- DOMAIN-SUFFIX,0033cas.com,DIRECT
+- DOMAIN-SUFFIX,asyncdata.net,DIRECT
+- DOMAIN-SUFFIX,2akribis.com,DIRECT
+- DOMAIN-SUFFIX,gying.net,DIRECT
+- DOMAIN-SUFFIX,idsduf.com,DIRECT
+- DOMAIN-SUFFIX,apple-bing.sbs,DIRECT
+- DOMAIN-SUFFIX,xiaoniuyun.cc,DIRECT
+- DOMAIN-SUFFIX,vp2.us,DIRECT
+- DOMAIN-SUFFIX,km688.ink,DIRECT
+- DOMAIN-SUFFIX,futo-on.com,DIRECT
+- DOMAIN-SUFFIX,quickcht3.club,DIRECT
+- DOMAIN-SUFFIX,kuaimao2.club,DIRECT
+- DOMAIN-SUFFIX,kuaimaonodebgp.com,DIRECT
+- DOMAIN-SUFFIX,onesubv.site,DIRECT
+- DOMAIN-SUFFIX,oneyyds.online,DIRECT
+- DOMAIN-SUFFIX,zhunchuanpb.com,DIRECT
+- DOMAIN-SUFFIX,sevenka.top,DIRECT
+- DOMAIN-SUFFIX,maocf1.top,DIRECT
+- DOMAIN-SUFFIX,prosubnet02.eu,DIRECT
+- DOMAIN-SUFFIX,networklinkpro.net,DIRECT
+- DOMAIN-SUFFIX,4yfu73r3a4kl.com,DIRECT
+- DOMAIN-SUFFIX,xiaoniuyun11.com,DIRECT
+- DOMAIN-SUFFIX,oxeuro.xyz,DIRECT
+- DOMAIN-SUFFIX,v140oy1s.xyz,DIRECT
+- DOMAIN-SUFFIX,s86lk.info,DIRECT
+- DOMAIN-SUFFIX,s86lk.space,DIRECT
+- DOMAIN-SUFFIX,huawei-cloud.shop,DIRECT
+- DOMAIN-SUFFIX,huawei-cloud.vip,DIRECT
+- DOMAIN-SUFFIX,gpt-agent.cc,DIRECT
+- DOMAIN-SUFFIX,polybase.sbs,DIRECT
+- DOMAIN-SUFFIX,472361.xyz,DIRECT
+- DOMAIN-SUFFIX,bingyun.ink,DIRECT
+- DOMAIN-SUFFIX,fafhjkah.xyz,DIRECT
+- DOMAIN-SUFFIX,66jc.top,DIRECT
+- DOMAIN-SUFFIX,jueduibupao.top,DIRECT
+- DOMAIN-SUFFIX,alipoly.sbs,DIRECT
+- DOMAIN-SUFFIX,yousutong.xyz,DIRECT
+- DOMAIN-SUFFIX,izenny.com,DIRECT
+- DOMAIN-SUFFIX,1yuan.sbs,DIRECT
+- DOMAIN-SUFFIX,tbcdn.com,DIRECT
+- DOMAIN-SUFFIX,letvlive.com,DIRECT
+- DOMAIN-SUFFIX,sohuno.com,DIRECT
+- DOMAIN-SUFFIX,abercrombie.com,DIRECT
+- DOMAIN-SUFFIX,acfun.tv,DIRECT
+- DOMAIN-SUFFIX,algocasts.io,DIRECT
+- DOMAIN-SUFFIX,biquge.com,DIRECT
+- DOMAIN-SUFFIX,cloudxns.net,DIRECT
+- DOMAIN-SUFFIX,cn163.net,DIRECT
+- DOMAIN-SUFFIX,dytt8.net,DIRECT
+- DOMAIN-SUFFIX,element-plus.org,DIRECT
+- DOMAIN-SUFFIX,fantasy.tv,DIRECT
+- DOMAIN-SUFFIX,fir.im,DIRECT
+- DOMAIN-SUFFIX,hollisterco.com,DIRECT
+- DOMAIN-SUFFIX,ixdzs.com,DIRECT
+- DOMAIN-SUFFIX,lancdns.com,DIRECT
+- DOMAIN-SUFFIX,lemicp.com,DIRECT
+- DOMAIN-SUFFIX,letitfly.me,DIRECT
+- DOMAIN-SUFFIX,lizhi.io,DIRECT
+- DOMAIN-SUFFIX,moke.com,DIRECT
+- DOMAIN-SUFFIX,myunlu.com,DIRECT
+- DOMAIN-SUFFIX,qin.io,DIRECT
+- DOMAIN-SUFFIX,repaik.com,DIRECT
+- DOMAIN-SUFFIX,shumilou.net,DIRECT
+- DOMAIN-SUFFIX,snwx.com,DIRECT
+- DOMAIN-SUFFIX,startssl.com,DIRECT
+- DOMAIN-SUFFIX,tianyaui.com,DIRECT
+- DOMAIN-SUFFIX,tmiaoo.com,DIRECT
+- DOMAIN-SUFFIX,trip.com,DIRECT
+- DOMAIN-SUFFIX,ttmeiju.com,DIRECT
+- DOMAIN-SUFFIX,uxengine.net,DIRECT
+- DOMAIN-SUFFIX,weather.com,DIRECT
+- DOMAIN-SUFFIX,weiphone.com,DIRECT
+- DOMAIN-SUFFIX,xip.io,DIRECT
+- DOMAIN-SUFFIX,yach.me,DIRECT
+- DOMAIN-SUFFIX,zhangzishi.cc,DIRECT
+- DOMAIN-SUFFIX,zhuihd.com,DIRECT
+
+rule-providers:
+  blockad:
+    type: http
+    behavior: domain
+    format: yaml
+    interval: 86400
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ads-all.yaml
+    path: ./rule_provider/blockad.yaml
+  missav:
+    type: file
+    behavior: domain
+    format: text
+    path: ./rule_provider/missav.ws
